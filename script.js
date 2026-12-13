@@ -95,11 +95,11 @@ if (contactForm) {
 }
 
 const mediaInfo = {
-  joongang: { name: '중앙일보', meta: '언론 보도 (2026.04)', logo: 'assets/logo-joongang.jpg' },
-  khan: { name: '경향신문', meta: '언론 보도 (2026.04)', url: 'https://www.khan.co.kr/article/202606250600061', linkLabel: '기사 보기', logo: 'assets/logo-khan.webp' },
-  newspim: { name: '뉴스핌', meta: '언론 보도 (2026.04)', url: 'https://m.newspim.com/news/view/20260513000725', linkLabel: '기사 보기', logo: 'assets/logo-newspim.webp' },
+  joongang: { name: '중앙일보', meta: '특집 뉴스기사 (2026.09)', url: 'https://naver.me/FqIz8mGE', linkLabel: '기사 보기', logo: 'assets/logo-joongang.jpg' },
+  khan: { name: '경향신문', meta: '정현수(6기) 자산 관련 기사 (2026.06)', url: 'https://naver.me/GWW6izcA', linkLabel: '기사 보기', logo: 'assets/logo-khan.webp' },
+  newspim: { name: '뉴스핌', meta: '언론 보도 (2026.05)', url: 'https://www.newspim.com/news/view/20260513000725', linkLabel: '기사 보기', logo: 'assets/logo-newspim.webp' },
   kis: { name: '한국투자증권', meta: 'MOU 체결 (2026.05)', logo: 'assets/logo-kis.webp' },
-  sbs: { name: 'SBS', meta: '지상파 방송 출연 (2026.07)', url: 'https://programs.sbs.co.kr/culture/morningwide/vod/65007/22000631957', linkLabel: '다시보기', logo: 'assets/logo-sbs.webp' },
+  sbs: { name: 'SBS', meta: '모닝와이드 방송 출연 (2026.06)', url: 'https://naver.me/F93Owc1T', linkLabel: '다시보기', logo: 'assets/logo-sbs.webp' },
 };
 
 const mediaDetail = document.getElementById('mediaDetail');
@@ -1293,13 +1293,45 @@ const BOARD_POSTS = [
   {
     id: 'sbs-morning',
     category: '방송',
-    date: '2026.07.03',
-    title: 'SBS <모닝와이드> 촬영',
+    date: '2026.06.23',
+    title: 'SBS "모닝와이드" 촬영',
     summary: '회원들이 직접 투자 노하우를 소개하는 콘텐츠로 SBS 아침 방송에 출연했습니다.',
     body: `
-      <p>thehunters 회원들이 SBS 아침 정보 프로그램 <모닝와이드>에 출연해 대학생들의 실전 투자 스터디 문화를 소개했습니다. 촬영은 정기 스터디 현장과 회원 인터뷰를 중심으로 진행되었습니다.</p>
-      <p>방송에서는 금융AI팀의 데이터 기반 종목 분석 스터디 모습과, 자산운용팀이 진행하는 모의투자 포트폴리오 운용 방식이 소개되었습니다. 회원들은 각자의 투자 관점과 동아리 활동을 통해 얻은 경험을 직접 설명했습니다.</p>
-      <p>이번 방송 출연은 창립 8개월 만에 누적 회원 1,500명을 돌파한 시점과 맞물려, thehunters의 성장세를 대외적으로 알리는 계기가 되었습니다.</p>
+      <p>thehunters 회원들이 SBS 아침 정보 프로그램 &lt;모닝와이드&gt;에 출연해 대학생들의 실전 투자 스터디 문화를 소개했습니다. 촬영은 정기 스터디 현장과 회원 인터뷰를 중심으로 진행되었습니다.</p>
+      <p><a href="https://naver.me/F93Owc1T" target="_blank" rel="noopener">방송 다시보기 →</a></p>
+    `,
+  },
+  {
+    id: 'sbs-live-today',
+    category: '방송',
+    date: '2026.07.14',
+    title: 'SBS "생방송 투데이" 출연',
+    summary: 'thehunters 회원들이 SBS "생방송 투데이"에 출연해 동아리 활동을 소개했습니다.',
+    body: `
+      <p>thehunters 회원들이 SBS 생활 정보 프로그램 &lt;생방송 투데이&gt;에 출연해 동아리의 투자 스터디 문화를 소개했습니다.</p>
+      <p><a href="https://naver.me/5kP15YWd" target="_blank" rel="noopener">방송 다시보기 →</a></p>
+    `,
+  },
+  {
+    id: 'voa-filming',
+    category: '방송',
+    date: '2026.10.01',
+    title: 'VOA(미국의 소리) 방송 촬영',
+    summary: '미국 국영 방송 VOA가 thehunters의 활동을 촬영했습니다.',
+    body: `
+      <p>미국 국영 방송 채널인 VOA(Voice of America)가 thehunters를 촬영했습니다.</p>
+      <p><a href="https://naver.me/GEdkzqOy" target="_blank" rel="noopener">관련 소식 보기 →</a></p>
+    `,
+  },
+  {
+    id: 'kiwoom-youtube-ad',
+    category: '방송',
+    date: '2026.11.01',
+    title: '키움증권 "2026 키움영웅결정전" 광고 영상 출연',
+    summary: '키움증권 2026 키움영웅결정전 입상자로서 유튜브 광고 영상에 출연했습니다.',
+    body: `
+      <p>thehunters 소속 입상자들이 키움증권 "2026 키움영웅결정전" 홍보를 위한 유튜브 광고 영상에 출연했습니다.</p>
+      <p><a href="https://youtu.be/4A-5jaDtrB8?si=PtG_P_y2onVdGHjr" target="_blank" rel="noopener">영상 보기 →</a></p>
     `,
   },
 ];
