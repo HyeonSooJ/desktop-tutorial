@@ -1279,15 +1279,112 @@ const BOARD_POSTS = [
     `,
   },
   {
-    id: 'kis-contest',
+    id: 'kis-2026h2-contest',
     category: '수상',
-    date: '2026.05.28',
-    title: '한국투자증권 모의투자 대회 수상',
-    summary: '한국투자증권이 주최한 모의투자 대회에서 thehunters 팀이 입상했습니다.',
+    date: '2026.11.20',
+    title: '2026년 하반기 한국투자증권 대학생모의투자대회 1위 2관왕',
+    summary: '팀전 입상의 60%를 독점하며 1위 2관왕을 달성했습니다.',
     body: `
-      <p>한국투자증권이 주최한 전국 대학생 모의투자 대회에서 thehunters 소속 팀이 입상하는 성과를 거두었습니다. 이번 대회는 실제 시장 데이터를 기반으로 정해진 기간 동안 포트폴리오 수익률을 겨루는 방식으로 진행되었습니다.</p>
-      <p>참가팀은 자산운용팀과 금융AI팀이 함께 구성한 합동 팀으로, 평소 스터디에서 다뤄온 종목 분석 방법론과 리스크 관리 원칙을 실전에 적용해 좋은 결과를 냈습니다.</p>
-      <p>이번 수상은 앞서 체결한 한국투자증권과의 기업협력 MOU와도 이어지는 성과로, thehunters의 실전 투자 교육 프로그램이 대외적으로도 인정받은 사례로 평가받고 있습니다.</p>
+      <p>2026년 하반기 한국투자증권 대학생모의투자대회 최종결과, thehunters가 1위 2관왕을 차지하며 팀전 입상의 60%를 독점했습니다.</p>
+      <ul>
+        <li>팀전: 1위, 3위, 5위, 7위, 8위, 9위, 15위, 17위, 18위 (입상 60% 독점)</li>
+        <li>AI리그: 1위</li>
+        <li>일반리그 개인전: 9위, 10위</li>
+      </ul>
+      <p><a href="https://naver.me/FlB4bmnV?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
+    `,
+  },
+  {
+    id: 'kis-live-trading-2026-12',
+    category: '수상',
+    date: '2026.12.05',
+    title: '한국투자증권 실전투자대회 오픈 API리그 1위',
+    summary: '오픈 API리그 1위, 10만원 리그 3위에 입상했습니다.',
+    body: `
+      <p>한국투자증권 실전투자대회에서 오픈 API리그 1위, 10만원 리그 3위에 입상했습니다.</p>
+      <p><a href="https://naver.me/GKIifPNp?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
+    `,
+  },
+  {
+    id: 'kiwoom-2026-07',
+    category: '수상',
+    date: '2026.07',
+    title: '2026년 7월 키움증권 대학생 실전투자대회 다수 입상',
+    summary: '국내리그 2~9위, 해외리그 4위에 입상했습니다.',
+    body: `
+      <p>2026년 7월 키움증권 대학생 실전투자대회 최종결과, thehunters가 국내리그와 해외리그에서 다수 입상했습니다.</p>
+      <ul>
+        <li>국내리그: 2위, 3위, 4위, 5위, 6위, 8위, 9위</li>
+        <li>해외리그: 4위</li>
+      </ul>
+      <p><a href="https://naver.me/xsZHBuvd?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
+    `,
+  },
+  {
+    id: 'ls-cme-world',
+    category: '수상',
+    date: '',
+    title: 'LS증권 CME 세계대회 국가대표 선발전 최종 3위',
+    summary: 'LS증권 CME 세계대회 국가대표 선발전에서 최종 3위에 입상했습니다.',
+    body: `
+      <p>LS증권 CME 세계대회 국가대표 선발전에서 thehunters 소속 회원이 최종 3위에 입상했습니다.</p>
+      <p><a href="https://naver.me/59lZvDqR?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
+    `,
+  },
+  {
+    id: 'etf-king-2026',
+    category: '수상',
+    date: '2026.11.13',
+    title: '2026 ETF투자왕 대회 최종 순위 입상',
+    summary: '6위, 9위, 10위 포함 30위 이내 8명이 입상했습니다.',
+    body: `
+      <p>2026 ETF투자왕 대회 최종 순위에서 thehunters 소속 회원들이 6위, 9위, 10위를 포함해 30위 이내에 8명 입상했습니다.</p>
+      <p><a href="https://naver.me/GM3JwPpY?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
+    `,
+  },
+  {
+    id: 'bankis-15th',
+    category: '수상',
+    date: '2026.04.10',
+    title: '한국투자증권 제15회 뱅키스 대학생 투자대회 팀전 입상',
+    summary: '40위 안에 thehunters가 50%를 차지했습니다.',
+    body: `
+      <p>한국투자증권 제15회 뱅키스 대학생 투자대회 팀전 최종결과, thehunters가 2위, 4위, 5위, 7위, 8위를 포함해 40위 안에 50%를 차지했습니다.</p>
+      <p>* 키움헌터스는 thehunters의 팀 이름입니다.</p>
+      <p><a href="https://naver.me/GdT21lOl?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
+    `,
+  },
+  {
+    id: 'db-gaps-12th',
+    category: '수상',
+    date: '2026.09.07',
+    title: '제12회 DB GAPS 투자대회 5위 입상',
+    summary: "소금빵빵빵팀이 5위에 입상했습니다.",
+    body: `
+      <p>제12회 DB GAPS 투자대회 최종결과, thehunters 소속 '소금빵빵빵' 팀이 5위에 입상했습니다.</p>
+      <p><a href="https://naver.me/5c8vqiew?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
+    `,
+  },
+  {
+    id: 'kiwoom-supporters',
+    category: '수상',
+    date: '2026.07.17',
+    title: '키움 실전투자대회 동아리 서포터즈 입상',
+    summary: '2위, 4위, 5위를 독점했습니다.',
+    body: `
+      <p>키움 실전투자대회 동아리 서포터즈 부문에서 thehunters가 2위, 4위, 5위를 독점하며 대회가 종료되었습니다.</p>
+      <p><a href="https://naver.me/GtYeayKR?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
+    `,
+  },
+  {
+    id: 'kiwoom-individual-top5',
+    category: '수상',
+    date: '',
+    title: '키움증권 실전투자대회 개인전 Top5 입상',
+    summary: '개인전에서 1위, 2위, 4위에 입상했습니다.',
+    body: `
+      <p>키움증권 실전투자대회 개인전 Top5 최종결과, thehunters 소속 회원들이 1위, 2위, 4위에 입상했습니다.</p>
+      <p><a href="https://naver.me/GZDhIVGa?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
     `,
   },
   {
