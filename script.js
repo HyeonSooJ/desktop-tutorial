@@ -1268,7 +1268,7 @@ if (openQuizLink && quizSection && mockinvestSection) {
 const BOARD_POSTS = [
   {
     id: 'kis-mou',
-    category: '기업협력',
+    category: 'MOU',
     date: '2026.05.12',
     title: '한국투자증권과 기업협력 MOU 체결',
     summary: '기업협력팀 주도로 한국투자증권과 산학협력 MOU를 체결했습니다.',
@@ -1433,16 +1433,56 @@ const BOARD_POSTS = [
   },
 ];
 
+const BOARD_CATEGORIES = ['MOU', '수상', '방송'];
+
+const parseBoardDate = (date) => {
+  if (!date) return '00000000';
+  const [y = '0000', m = '00', d = '00'] = date.split('.');
+  return `${y.padStart(4, '0')}${m.padStart(2, '0')}${d.padStart(2, '0')}`;
+};
+
+const renderBoardRow = (post) => `
+  <a class="board-row" href="post.html?id=${post.id}">
+    <span class="board-category">${post.category}</span>
+    <span class="board-title">${post.title}</span>
+    <span class="board-date">${post.date}</span>
+  </a>
+`;
+
 const boardListEl = document.getElementById('boardList');
+const boardCategoryButtons = document.querySelectorAll('.board-cat-btn');
+let activeBoardCategory = null;
+
+const renderBoard = () => {
+  if (!boardListEl) return;
+
+  let posts;
+  if (activeBoardCategory) {
+    posts = BOARD_POSTS
+      .filter((post) => post.category === activeBoardCategory)
+      .sort((a, b) => parseBoardDate(b.date).localeCompare(parseBoardDate(a.date)));
+  } else {
+    posts = BOARD_CATEGORIES
+      .map((category) => BOARD_POSTS
+        .filter((post) => post.category === category)
+        .sort((a, b) => parseBoardDate(b.date).localeCompare(parseBoardDate(a.date)))[0])
+      .filter(Boolean);
+  }
+
+  boardListEl.innerHTML = posts.map(renderBoardRow).join('');
+  boardCategoryButtons.forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.category === activeBoardCategory);
+  });
+};
 
 if (boardListEl) {
-  boardListEl.innerHTML = BOARD_POSTS.map((post) => `
-    <a class="board-row" href="post.html?id=${post.id}">
-      <span class="board-category">${post.category}</span>
-      <span class="board-title">${post.title}</span>
-      <span class="board-date">${post.date}</span>
-    </a>
-  `).join('');
+  renderBoard();
+  boardCategoryButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeBoardCategory = activeBoardCategory === btn.dataset.category ? null : btn.dataset.category;
+      renderBoard();
+    });
+  });
 }
 
 const postDetailEl = document.getElementById('postDetail');
