@@ -1332,17 +1332,6 @@ const BOARD_POSTS = [
     `,
   },
   {
-    id: 'etf-king-2026',
-    category: '수상',
-    date: '2026.11.13',
-    title: '2026 ETF투자왕 대회 최종 순위 입상',
-    summary: '6위, 9위, 10위 포함 30위 이내 8명이 입상했습니다.',
-    body: `
-      <p>2026 ETF투자왕 대회 최종 순위에서 thehunters 소속 회원들이 6위, 9위, 10위를 포함해 30위 이내에 8명 입상했습니다.</p>
-      <p><a href="https://naver.me/GM3JwPpY?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
-    `,
-  },
-  {
     id: 'bankis-15th',
     category: '수상',
     date: '2026.04.10',
@@ -1363,17 +1352,6 @@ const BOARD_POSTS = [
     body: `
       <p>제12회 DB GAPS 투자대회 최종결과, thehunters 소속 '소금빵빵빵' 팀이 5위에 입상했습니다.</p>
       <p><a href="https://naver.me/5c8vqiew?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
-    `,
-  },
-  {
-    id: 'kiwoom-supporters',
-    category: '수상',
-    date: '2026.07.17',
-    title: '키움 실전투자대회 동아리 서포터즈 입상',
-    summary: '2위, 4위, 5위를 독점했습니다.',
-    body: `
-      <p>키움 실전투자대회 동아리 서포터즈 부문에서 thehunters가 2위, 4위, 5위를 독점하며 대회가 종료되었습니다.</p>
-      <p><a href="https://naver.me/GtYeayKR?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
     `,
   },
   {
