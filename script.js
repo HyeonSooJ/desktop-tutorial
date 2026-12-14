@@ -1,3 +1,14 @@
+// 뒤로가기/"목록으로" 이동 시 이전 페이지의 스크롤 위치가 복원되어
+// 지도 아래쪽 등 엉뚱한 곳에서 페이지가 시작되는 것을 방지
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.addEventListener('pageshow', () => {
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+});
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // --- 히어로 영상 ---
