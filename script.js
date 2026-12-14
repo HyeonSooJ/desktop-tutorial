@@ -1450,100 +1450,72 @@ const renderBoardRow = (post) => `
 `;
 
 const boardListEl = document.getElementById('boardList');
-const boardCategoryButtons = document.querySelectorAll('.board-cat-btn');
-let activeBoardCategory = null;
-
-const renderBoard = () => {
-  if (!boardListEl) return;
-
-  let posts;
-  if (activeBoardCategory) {
-    posts = BOARD_POSTS
-      .filter((post) => post.category === activeBoardCategory)
-      .sort((a, b) => parseBoardDate(b.date).localeCompare(parseBoardDate(a.date)));
-  } else {
-    posts = BOARD_CATEGORIES
-      .map((category) => BOARD_POSTS
-        .filter((post) => post.category === category)
-        .sort((a, b) => parseBoardDate(b.date).localeCompare(parseBoardDate(a.date)))[0])
-      .filter(Boolean);
-  }
-
-  boardListEl.innerHTML = posts.map(renderBoardRow).join('');
-  boardCategoryButtons.forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.category === activeBoardCategory);
-  });
-};
 
 if (boardListEl) {
-  renderBoard();
-  boardCategoryButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeBoardCategory = activeBoardCategory === btn.dataset.category ? null : btn.dataset.category;
-      renderBoard();
-    });
-  });
-}
+  const latestByCategory = BOARD_CATEGORIES
+    .map((category) => BOARD_POSTS
+      .filter((post) => post.category === category)
+      .sort((a, b) => parseBoardDate(b.date).localeCompare(parseBoardDate(a.date)))[0])
+    .filter(Boolean);
 
-const postSidebarEl = document.getElementById('postSidebar');
-
-if (postSidebarEl) {
-  const currentPostId = new URLSearchParams(window.location.search).get('id');
-  const currentPost = BOARD_POSTS.find((p) => p.id === currentPostId);
-  let openCategory = currentPost ? currentPost.category : null;
-
-  const renderPostSidebar = () => {
-    postSidebarEl.innerHTML = BOARD_CATEGORIES.map((category) => {
-      const posts = BOARD_POSTS
-        .filter((post) => post.category === category)
-        .sort((a, b) => parseBoardDate(b.date).localeCompare(parseBoardDate(a.date)));
-      const isOpen = openCategory === category;
-      const listHtml = isOpen
-        ? `<div class="post-cat-list">${posts.map((post) => `
-            <a href="post.html?id=${post.id}" class="${post.id === currentPostId ? 'current' : ''}">${post.title}</a>
-          `).join('')}</div>`
-        : '';
-      return `
-        <div class="post-cat-group">
-          <button type="button" class="post-cat-btn${isOpen ? ' active' : ''}" data-category="${category}">
-            <span>${category}</span><span class="post-cat-count">${posts.length}</span>
-          </button>
-          ${listHtml}
-        </div>
-      `;
-    }).join('');
-
-    postSidebarEl.querySelectorAll('.post-cat-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        openCategory = openCategory === btn.dataset.category ? null : btn.dataset.category;
-        renderPostSidebar();
-      });
-    });
-  };
-
-  renderPostSidebar();
+  boardListEl.innerHTML = latestByCategory.map(renderBoardRow).join('');
 }
 
 const postDetailEl = document.getElementById('postDetail');
+const postSidebarEl = document.getElementById('postSidebar');
 
 if (postDetailEl) {
   const params = new URLSearchParams(window.location.search);
   const post = BOARD_POSTS.find((p) => p.id === params.get('id'));
 
-  if (post) {
-    document.title = `${post.title} | thehunters`;
-    postDetailEl.innerHTML = `
-      <p class="eyebrow">${post.category}</p>
-      <h1>${post.title}</h1>
-      <p class="post-date">${post.date}</p>
-      <div class="post-body">${post.body}</div>
-      <a href="achievements.html" class="btn btn-outline post-back">← 목록으로</a>
-    `;
-  } else {
-    postDetailEl.innerHTML = `
-      <p class="post-not-found">게시글을 찾을 수 없습니다.</p>
-      <a href="achievements.html" class="btn btn-outline post-back">← 목록으로</a>
-    `;
+  const renderPostDetail = () => {
+    if (postSidebarEl) {
+      postSidebarEl.querySelectorAll('.post-cat-btn').forEach((btn) => btn.classList.remove('active'));
+    }
+
+    if (post) {
+      document.title = `${post.title} | thehunters`;
+      postDetailEl.innerHTML = `
+        <p class="eyebrow">${post.category}</p>
+        <h1>${post.title}</h1>
+        <p class="post-date">${post.date}</p>
+        <div class="post-body">${post.body}</div>
+        <a href="achievements.html" class="btn btn-outline post-back">← 목록으로</a>
+      `;
+    } else {
+      postDetailEl.innerHTML = `
+        <p class="post-not-found">게시글을 찾을 수 없습니다.</p>
+        <a href="achievements.html" class="btn btn-outline post-back">← 목록으로</a>
+      `;
+    }
+  };
+
+  renderPostDetail();
+
+  if (postSidebarEl) {
+    if (post) {
+      const activeBtn = postSidebarEl.querySelector(`.post-cat-btn[data-category="${post.category}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    postSidebarEl.querySelectorAll('.post-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        postSidebarEl.querySelectorAll('.post-cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
+
+        const category = btn.dataset.category;
+        const posts = BOARD_POSTS
+          .filter((p) => p.category === category)
+          .sort((a, b) => parseBoardDate(b.date).localeCompare(parseBoardDate(a.date)));
+
+        document.title = `${category} | thehunters`;
+        postDetailEl.innerHTML = `
+          <p class="eyebrow">${category}</p>
+          <div class="post-list-simple">
+            ${posts.map((p) => `<a href="post.html?id=${p.id}">${p.title}</a>`).join('')}
+          </div>
+        `;
+      });
+    });
   }
 }
 
