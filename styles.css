@@ -806,6 +806,18 @@ h3 { font-size: 1.2rem; }
 
 .post-list-simple a:hover { background: var(--color-bg-alt); }
 
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-black);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-right: 10px;
+}
+
 .post-inner {
   flex: 1 1 auto;
   min-width: 0;

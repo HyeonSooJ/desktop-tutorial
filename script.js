@@ -1309,6 +1309,7 @@ const BOARD_POSTS = [
   {
     id: 'kis-2026h2-contest',
     category: '수상',
+    type: '모의',
     date: '2026.11.20',
     title: '2026년 하반기 한국투자증권 대학생모의투자대회 1위 2관왕',
     summary: '팀전 입상의 60%를 독점하며 1위 2관왕을 달성했습니다.',
@@ -1325,6 +1326,7 @@ const BOARD_POSTS = [
   {
     id: 'kis-live-trading-2026-12',
     category: '수상',
+    type: '실전',
     date: '2026.12.05',
     title: '한국투자증권 실전투자대회 오픈 API리그 1위',
     summary: '오픈 API리그 1위, 10만원 리그 3위에 입상했습니다.',
@@ -1336,6 +1338,7 @@ const BOARD_POSTS = [
   {
     id: 'kiwoom-2026-07',
     category: '수상',
+    type: '실전',
     date: '2026.07',
     title: '2026년 7월 키움증권 대학생 실전투자대회 다수 입상',
     summary: '국내리그 2~9위, 해외리그 4위에 입상했습니다.',
@@ -1349,19 +1352,9 @@ const BOARD_POSTS = [
     `,
   },
   {
-    id: 'ls-cme-world',
-    category: '수상',
-    date: '',
-    title: 'LS증권 CME 세계대회 국가대표 선발전 최종 3위',
-    summary: 'LS증권 CME 세계대회 국가대표 선발전에서 최종 3위에 입상했습니다.',
-    body: `
-      <p>LS증권 CME 세계대회 국가대표 선발전에서 thehunters 소속 회원이 최종 3위에 입상했습니다.</p>
-      <p><a href="https://naver.me/59lZvDqR?tc=shared_link" target="_blank" rel="noopener">대회 결과 보기 →</a></p>
-    `,
-  },
-  {
     id: 'bankis-15th',
     category: '수상',
+    type: '모의',
     date: '2026.04.10',
     title: '한국투자증권 제15회 뱅키스 대학생 투자대회 팀전 입상',
     summary: '40위 안에 thehunters가 50%를 차지했습니다.',
@@ -1374,6 +1367,7 @@ const BOARD_POSTS = [
   {
     id: 'db-gaps-12th',
     category: '수상',
+    type: '모의',
     date: '2026.09.07',
     title: '제12회 DB GAPS 투자대회 5위 입상',
     summary: "소금빵빵빵팀이 5위에 입상했습니다.",
@@ -1385,6 +1379,7 @@ const BOARD_POSTS = [
   {
     id: 'kiwoom-individual-top5',
     category: '수상',
+    type: '실전',
     date: '',
     title: '키움증권 실전투자대회 개인전 Top5 입상',
     summary: '개인전에서 1위, 2위, 4위에 입상했습니다.',
@@ -1487,7 +1482,7 @@ if (postDetailEl) {
     postDetailEl.innerHTML = `
       <p class="eyebrow">${category}</p>
       <div class="post-list-simple">
-        ${posts.map((p) => `<a href="post.html?id=${p.id}">${p.title}</a>`).join('')}
+        ${posts.map((p) => `<a href="post.html?id=${p.id}">${p.type ? `<span class="type-badge">${p.type}</span>` : ''}${p.title}</a>`).join('')}
       </div>
     `;
   };
