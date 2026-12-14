@@ -149,11 +149,12 @@ mediaPins.forEach((pin) => {
 });
 
 const seoulDot = document.getElementById('seoulDot');
-const seoulZoom = document.getElementById('seoulZoom');
+const krMap = document.getElementById('krMap');
+const zoomBackBtn = document.getElementById('zoomBackBtn');
 
-if (seoulDot && seoulZoom) {
-  const toggleSeoulZoom = () => {
-    const isOpen = seoulZoom.classList.toggle('open');
+if (seoulDot && krMap) {
+  const setSeoulZoom = (isOpen) => {
+    krMap.classList.toggle('zoomed', isOpen);
     seoulDot.classList.toggle('active', isOpen);
     seoulDot.setAttribute('aria-expanded', String(isOpen));
     if (!isOpen) {
@@ -162,12 +163,28 @@ if (seoulDot && seoulZoom) {
     }
   };
 
+  const toggleSeoulZoom = () => setSeoulZoom(!krMap.classList.contains('zoomed'));
+
   seoulDot.addEventListener('click', toggleSeoulZoom);
   seoulDot.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       toggleSeoulZoom();
     }
+  });
+
+  if (zoomBackBtn) {
+    zoomBackBtn.addEventListener('click', () => setSeoulZoom(false));
+    zoomBackBtn.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        setSeoulZoom(false);
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setSeoulZoom(false);
   });
 }
 
@@ -1457,53 +1474,53 @@ if (postDetailEl) {
   const params = new URLSearchParams(window.location.search);
   const post = BOARD_POSTS.find((p) => p.id === params.get('id'));
 
-  const renderPostDetail = () => {
+  const showCategoryList = (category) => {
     if (postSidebarEl) {
-      postSidebarEl.querySelectorAll('.post-cat-btn').forEach((btn) => btn.classList.remove('active'));
+      postSidebarEl.querySelectorAll('.post-cat-btn').forEach((b) => b.classList.toggle('active', b.dataset.category === category));
     }
 
-    if (post) {
-      document.title = `${post.title} | thehunters`;
-      postDetailEl.innerHTML = `
-        <p class="eyebrow">${post.category}</p>
-        <h1>${post.title}</h1>
-        <p class="post-date">${post.date}</p>
-        <div class="post-body">${post.body}</div>
-        <a href="achievements.html" class="btn btn-outline post-back">← 목록으로</a>
-      `;
-    } else {
-      postDetailEl.innerHTML = `
-        <p class="post-not-found">게시글을 찾을 수 없습니다.</p>
-        <a href="achievements.html" class="btn btn-outline post-back">← 목록으로</a>
-      `;
-    }
+    const posts = BOARD_POSTS
+      .filter((p) => p.category === category)
+      .sort((a, b) => parseBoardDate(b.date).localeCompare(parseBoardDate(a.date)));
+
+    document.title = `${category} | thehunters`;
+    postDetailEl.innerHTML = `
+      <p class="eyebrow">${category}</p>
+      <div class="post-list-simple">
+        ${posts.map((p) => `<a href="post.html?id=${p.id}">${p.title}</a>`).join('')}
+      </div>
+    `;
   };
 
-  renderPostDetail();
+  if (post) {
+    document.title = `${post.title} | thehunters`;
+    postDetailEl.innerHTML = `
+      <p class="eyebrow">${post.category}</p>
+      <h1>${post.title}</h1>
+      <p class="post-date">${post.date}</p>
+      <div class="post-body">${post.body}</div>
+      <button type="button" class="btn btn-outline post-back" id="postBackBtn">← 목록으로</button>
+    `;
 
-  if (postSidebarEl) {
-    if (post) {
+    const postBackBtn = document.getElementById('postBackBtn');
+    if (postBackBtn) {
+      postBackBtn.addEventListener('click', () => showCategoryList(post.category));
+    }
+
+    if (postSidebarEl) {
       const activeBtn = postSidebarEl.querySelector(`.post-cat-btn[data-category="${post.category}"]`);
       if (activeBtn) activeBtn.classList.add('active');
     }
+  } else {
+    postDetailEl.innerHTML = `
+      <p class="post-not-found">게시글을 찾을 수 없습니다.</p>
+      <a href="achievements.html" class="btn btn-outline post-back">← 목록으로</a>
+    `;
+  }
 
+  if (postSidebarEl) {
     postSidebarEl.querySelectorAll('.post-cat-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        postSidebarEl.querySelectorAll('.post-cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
-
-        const category = btn.dataset.category;
-        const posts = BOARD_POSTS
-          .filter((p) => p.category === category)
-          .sort((a, b) => parseBoardDate(b.date).localeCompare(parseBoardDate(a.date)));
-
-        document.title = `${category} | thehunters`;
-        postDetailEl.innerHTML = `
-          <p class="eyebrow">${category}</p>
-          <div class="post-list-simple">
-            ${posts.map((p) => `<a href="post.html?id=${p.id}">${p.title}</a>`).join('')}
-          </div>
-        `;
-      });
+      btn.addEventListener('click', () => showCategoryList(btn.dataset.category));
     });
   }
 }
