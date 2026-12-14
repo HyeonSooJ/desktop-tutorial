@@ -1485,6 +1485,45 @@ if (boardListEl) {
   });
 }
 
+const postSidebarEl = document.getElementById('postSidebar');
+
+if (postSidebarEl) {
+  const currentPostId = new URLSearchParams(window.location.search).get('id');
+  const currentPost = BOARD_POSTS.find((p) => p.id === currentPostId);
+  let openCategory = currentPost ? currentPost.category : null;
+
+  const renderPostSidebar = () => {
+    postSidebarEl.innerHTML = BOARD_CATEGORIES.map((category) => {
+      const posts = BOARD_POSTS
+        .filter((post) => post.category === category)
+        .sort((a, b) => parseBoardDate(b.date).localeCompare(parseBoardDate(a.date)));
+      const isOpen = openCategory === category;
+      const listHtml = isOpen
+        ? `<div class="post-cat-list">${posts.map((post) => `
+            <a href="post.html?id=${post.id}" class="${post.id === currentPostId ? 'current' : ''}">${post.title}</a>
+          `).join('')}</div>`
+        : '';
+      return `
+        <div class="post-cat-group">
+          <button type="button" class="post-cat-btn${isOpen ? ' active' : ''}" data-category="${category}">
+            <span>${category}</span><span class="post-cat-count">${posts.length}</span>
+          </button>
+          ${listHtml}
+        </div>
+      `;
+    }).join('');
+
+    postSidebarEl.querySelectorAll('.post-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openCategory = openCategory === btn.dataset.category ? null : btn.dataset.category;
+        renderPostSidebar();
+      });
+    });
+  };
+
+  renderPostSidebar();
+}
+
 const postDetailEl = document.getElementById('postDetail');
 
 if (postDetailEl) {
