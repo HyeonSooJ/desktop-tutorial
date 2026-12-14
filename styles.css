@@ -503,6 +503,12 @@ h3 { font-size: 1.2rem; }
 
 .seoul-dot { cursor: pointer; }
 
+.seoul-dot text {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--color-text);
+}
+
 .seoul-dot .pulse {
   fill: var(--color-black);
   opacity: 0.25;
@@ -547,17 +553,16 @@ h3 { font-size: 1.2rem; }
 }
 
 .inset-bubble {
-  fill: url(#seoulGrid);
+  fill: #f4f5f6;
   stroke: var(--color-black);
   stroke-width: 1.5;
 }
 
-.han-river {
-  fill: none;
-  stroke: #aecbe8;
-  stroke-width: 13;
-  stroke-linecap: round;
-  opacity: 0.75;
+.seoul-zoom-shape {
+  fill: #e4e4e4;
+  stroke: #bdbdbd;
+  stroke-width: 1;
+  stroke-linejoin: round;
 }
 
 .media-pin { cursor: pointer; }
