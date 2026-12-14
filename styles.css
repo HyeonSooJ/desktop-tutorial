@@ -547,9 +547,17 @@ h3 { font-size: 1.2rem; }
 }
 
 .inset-bubble {
-  fill: #fff;
+  fill: url(#seoulGrid);
   stroke: var(--color-black);
   stroke-width: 1.5;
+}
+
+.han-river {
+  fill: none;
+  stroke: #aecbe8;
+  stroke-width: 13;
+  stroke-linecap: round;
+  opacity: 0.75;
 }
 
 .media-pin { cursor: pointer; }
